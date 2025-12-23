@@ -1,0 +1,281 @@
+﻿<Window x:Class="FreelancePlatform.PL.Views.FreelancerPublicWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Профиль фрилансера"
+        Height="700"
+        Width="900"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFF5F5F5"
+        MinHeight="500"
+        MinWidth="700">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="FreelancerAccentBrush" Color="#5C3EE8"/>
+        <SolidColorBrush x:Key="GreenBrush" Color="#4CAF50"/>
+        <SolidColorBrush x:Key="BlueBrush" Color="#2196F3"/>
+        <SolidColorBrush x:Key="RedBrush" Color="#F44336"/>
+
+        <Style x:Key="ProfileButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource FreelancerAccentBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="10,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="InfoTextBlock" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,5,0,10"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="LabelTextBlock" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#555555"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="{StaticResource FreelancerAccentBrush}"
+                CornerRadius="8" 
+                Padding="20"
+                BorderThickness="1"
+                BorderBrush="{StaticResource FreelancerAccentBrush}"
+                Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Аватар -->
+                <Border Grid.Column="0" 
+                        Width="80" 
+                        Height="80" 
+                        Background="White"
+                        CornerRadius="40"
+                        Margin="0,0,20,0">
+                    <TextBlock Text="👨‍💻" 
+                               FontSize="32" 
+                               HorizontalAlignment="Center" 
+                               VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- Информация о пользователе -->
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="FreelancerNameText" 
+                               Text="Имя фрилансера" 
+                               FontSize="24" 
+                               FontWeight="Bold"
+                               Foreground="White"/>
+                    <TextBlock x:Name="FreelancerTitleText" 
+                               Text="Full-stack разработчик" 
+                               FontSize="16" 
+                               Foreground="#E1D8FF"
+                               FontWeight="SemiBold"
+                               Margin="0,5,0,0"/>
+                    <TextBlock x:Name="FreelancerStatsText" 
+                               Text="Статистика" 
+                               FontSize="12" 
+                               Foreground="#D1C4E9"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <!-- Кнопка "Нанять" -->
+                <Button Grid.Column="2" 
+                        x:Name="HireFreelancerButton"
+                        Content="💼 Нанять" 
+                        Style="{StaticResource ProfileButton}"
+                        Background="White"
+                        Foreground="{StaticResource FreelancerAccentBrush}"
+                        FontWeight="Bold"
+                        Click="HireFreelancerButton_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Основной контент -->
+        <Border Grid.Row="1" 
+                Background="White" 
+                CornerRadius="8" 
+                Padding="25"
+                BorderThickness="1"
+                BorderBrush="#FFE0E0E0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Логин -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" 
+                               Text="Логин:" 
+                               Style="{StaticResource LabelTextBlock}"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" 
+                               x:Name="FreelancerUsernameText"
+                               Style="{StaticResource InfoTextBlock}"/>
+
+                    <!-- Имя и Фамилия -->
+                    <TextBlock Grid.Row="1" Grid.Column="0" 
+                               Text="Имя и Фамилия:" 
+                               Style="{StaticResource LabelTextBlock}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" 
+                               x:Name="FreelancerFullNameText"
+                               Style="{StaticResource InfoTextBlock}"/>
+
+                    <!-- Email -->
+                    <TextBlock Grid.Row="2" Grid.Column="0" 
+                               Text="Email:" 
+                               Style="{StaticResource LabelTextBlock}"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" 
+                               x:Name="FreelancerEmailText"
+                               Style="{StaticResource InfoTextBlock}"/>
+
+                    <!-- Специализация -->
+                    <TextBlock Grid.Row="3" Grid.Column="0" 
+                               Text="Специализация:" 
+                               Style="{StaticResource LabelTextBlock}"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" 
+                               x:Name="FreelancerDescriptionText"
+                               Style="{StaticResource InfoTextBlock}"
+                               TextWrapping="Wrap"/>
+
+                    <!-- Портфолио -->
+                    <TextBlock Grid.Row="4" Grid.Column="0" 
+                               Text="Портфолио:" 
+                               Style="{StaticResource LabelTextBlock}"/>
+                    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock x:Name="FreelancerPortfolioLinkText"
+                                   Style="{StaticResource InfoTextBlock}"
+                                   Foreground="{StaticResource BlueBrush}"
+                                   TextDecorations="Underline"
+                                   Cursor="Hand"/>
+                    </StackPanel>
+
+                    <!-- Рейтинг -->
+                    <TextBlock Grid.Row="5" Grid.Column="0" 
+                               Text="Рейтинг:" 
+                               Style="{StaticResource LabelTextBlock}"/>
+                    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock x:Name="FreelancerRatingText"
+                                   Style="{StaticResource InfoTextBlock}"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="★"
+                                   FontSize="14"
+                                   Foreground="{StaticResource FreelancerAccentBrush}"
+                                   FontWeight="Bold"
+                                   Margin="5,5,0,10"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Статистика -->
+                    <TextBlock Grid.Row="6" Grid.Column="0" 
+                               Text="Статистика:" 
+                               Style="{StaticResource LabelTextBlock}"
+                               VerticalAlignment="Top"
+                               Margin="0,10,0,0"/>
+                    <StackPanel Grid.Row="6" Grid.Column="1">
+                        <WrapPanel Margin="0,10,0,0">
+                            <!-- Завершено проектов -->
+                            <Border Background="#EDE7F6"
+                                    CornerRadius="6" 
+                                    Padding="12" 
+                                    Margin="0,0,10,10">
+                                <StackPanel>
+                                    <TextBlock Text="Завершено проектов" 
+                                               FontSize="11" 
+                                               Foreground="{StaticResource FreelancerAccentBrush}"/>
+                                    <TextBlock x:Name="FreelancerCompletedOrdersText" 
+                                               Text="0" 
+                                               FontSize="24" 
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource FreelancerAccentBrush}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Откликов -->
+                            <Border Background="#EDE7F6"
+                                    CornerRadius="6" 
+                                    Padding="12" 
+                                    Margin="0,0,10,10">
+                                <StackPanel>
+                                    <TextBlock Text="Откликов" 
+                                               FontSize="11" 
+                                               Foreground="{StaticResource FreelancerAccentBrush}"/>
+                                    <TextBlock x:Name="FreelancerResponsesText" 
+                                               Text="0" 
+                                               FontSize="24" 
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource FreelancerAccentBrush}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Дата регистрации -->
+                            <Border Background="#EDE7F6"
+                                    CornerRadius="6" 
+                                    Padding="12" 
+                                    Margin="0,0,10,10">
+                                <StackPanel>
+                                    <TextBlock Text="Дата регистрации" 
+                                               FontSize="11" 
+                                               Foreground="{StaticResource FreelancerAccentBrush}"/>
+                                    <TextBlock x:Name="FreelancerRegistrationDateText" 
+                                               Text="01.01.2024" 
+                                               FontSize="14" 
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource FreelancerAccentBrush}"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Нижняя панель -->
+        <Border Grid.Row="2" 
+                Background="White" 
+                CornerRadius="8" 
+                Padding="20"
+                BorderThickness="1"
+                BorderBrush="#FFE0E0E0"
+                Margin="0,15,0,0">
+            
+        </Border>
+    </Grid>
+</Window>

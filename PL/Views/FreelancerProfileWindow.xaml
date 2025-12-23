@@ -1,0 +1,458 @@
+﻿<Window x:Class="FreelancePlatform.PL.Views.FreelancerProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Title="Мой профиль - Фрилансер"
+        Height="750"
+        Width="900"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFF5F5F5"
+        MinHeight="600"
+        MinWidth="800"
+        Loaded="Window_Loaded">
+
+    <Window.Resources>
+        <!-- Цвета -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#5C3EE8"/>
+        <SolidColorBrush x:Key="PrimaryLightBrush" Color="#EDE7F6"/>
+        <SolidColorBrush x:Key="SuccessBrush" Color="#4CAF50"/>
+        <SolidColorBrush x:Key="WarningBrush" Color="#FF9800"/>
+        <SolidColorBrush x:Key="ErrorBrush" Color="#F44336"/>
+        <SolidColorBrush x:Key="GrayBrush" Color="#757575"/>
+        <SolidColorBrush x:Key="LightGrayBrush" Color="#F5F5F5"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#E0E0E0"/>
+
+        <!-- Стили кнопок -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="12,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="12,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Стили текстовых полей -->
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#555555"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="EditableTextBox" TargetType="TextBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="True">
+                    <Setter Property="Background" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="{StaticResource LightGrayBrush}"/>
+                    <Setter Property="BorderBrush" Value="#D0D0D0"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ReadOnlyTextBlock" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Foreground" Value="{StaticResource GrayBrush}"/>
+        </Style>
+
+        <!-- Стиль для карточек статистики -->
+        <Style x:Key="StatCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="0,0,12,12"/>
+        </Style>
+
+        <!-- Стиль для поля ввода текста с многострочным режимом -->
+        <Style x:Key="MultilineTextBox" TargetType="TextBox" BasedOn="{StaticResource EditableTextBox}">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="MinHeight" Value="60"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок профиля -->
+        <Border Grid.Row="0"
+                Background="{StaticResource PrimaryBrush}"
+                CornerRadius="8"
+                Padding="25"
+                Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Аватар -->
+                <Border Grid.Column="0"
+                        Width="90"
+                        Height="90"
+                        Background="White"
+                        CornerRadius="45"
+                        Margin="0,0,20,0">
+                    <TextBlock Text="👨‍💻"
+                               FontSize="36"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- Основная информация -->
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserNameText"
+                               Text="Загрузка..."
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+                    <TextBlock x:Name="UserTitleText"
+                               Text="Загрузка..."
+                               FontSize="16"
+                               Foreground="#E1D8FF"
+                               FontWeight="SemiBold"
+                               Margin="0,5,0,0"/>
+                    <TextBlock x:Name="UserStatsText"
+                               Text="Личный кабинет фрилансера"
+                               FontSize="13"
+                               Foreground="#D1C4E9"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <!-- Кнопки режима редактирования -->
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <Button x:Name="EditModeButton"
+                            Content="✏️ Редактировать профиль"
+                            Style="{StaticResource SecondaryButton}"
+                            Background="White"
+                            FontSize="14"
+                            Height="40"
+                            MinWidth="160"
+                            Click="EditModeButton_Click"
+                            Margin="0,0,0,10"/>
+
+                    <StackPanel x:Name="SaveCancelPanel" 
+                                Orientation="Horizontal"
+                                Visibility="Collapsed">
+                        <Button x:Name="SaveButton"
+                                Content="💾 Сохранить"
+                                Style="{StaticResource PrimaryButton}"
+                                FontSize="14"
+                                Height="40"
+                                MinWidth="120"
+                                Click="SaveButton_Click"
+                                Margin="0,0,10,0"/>
+
+                        <Button x:Name="CancelButton"
+                                Content="❌ Отмена"
+                                Style="{StaticResource SecondaryButton}"
+                                FontSize="14"
+                                Height="40"
+                                MinWidth="120"
+                                Click="CancelButton_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Основная форма с данными -->
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="8"
+                Padding="25"
+                BorderThickness="1"
+                BorderBrush="{StaticResource BorderBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Логин (только для чтения) -->
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="Логин:"
+                               Style="{StaticResource LabelStyle}"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1"
+                               x:Name="UsernameTextBlock"
+                               Style="{StaticResource ReadOnlyTextBlock}"/>
+
+                    <!-- Имя и Фамилия -->
+                    <TextBlock Grid.Row="1" Grid.Column="0"
+                               Text="Имя и Фамилия:"
+                               Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="1" Grid.Column="1"
+                             x:Name="FullNameTextBox"
+                             Style="{StaticResource EditableTextBox}"
+                             IsEnabled="False"/>
+                    <Button Grid.Row="1" Grid.Column="2"
+                            x:Name="EditFullNameButton"
+                            Content="✏️"
+                            Width="30"
+                            Height="30"
+                            Margin="5,0,0,0"
+                            Click="EditFieldButton_Click"
+                            Tag="FullName"
+                            Visibility="Collapsed"/>
+
+                    <!-- Email -->
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="Email:"
+                               Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="2" Grid.Column="1"
+                             x:Name="EmailTextBox"
+                             Style="{StaticResource EditableTextBox}"
+                             IsEnabled="False"/>
+                    <Button Grid.Row="2" Grid.Column="2"
+                            x:Name="EditEmailButton"
+                            Content="✏️"
+                            Width="30"
+                            Height="30"
+                            Margin="5,0,0,0"
+                            Click="EditFieldButton_Click"
+                            Tag="Email"
+                            Visibility="Collapsed"/>
+
+                    <!-- Специализация -->
+                    <TextBlock Grid.Row="3" Grid.Column="0"
+                               Text="Специализация:"
+                               Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="3" Grid.Column="1"
+                             x:Name="DescriptionTextBox"
+                             Style="{StaticResource MultilineTextBox}"
+                             IsEnabled="False"/>
+                    <Button Grid.Row="3" Grid.Column="2"
+                            x:Name="EditDescriptionButton"
+                            Content="✏️"
+                            Width="30"
+                            Height="30"
+                            Margin="5,0,0,0"
+                            Click="EditFieldButton_Click"
+                            Tag="Description"
+                            Visibility="Collapsed"/>
+
+                    <!-- Ссылка на портфолио -->
+                    <TextBlock Grid.Row="4" Grid.Column="0"
+                               Text="Портфолио (ссылка):"
+                               Style="{StaticResource LabelStyle}"/>
+                    <TextBox Grid.Row="4" Grid.Column="1"
+                             x:Name="PortfolioLinkTextBox"
+                             Style="{StaticResource EditableTextBox}"
+                             IsEnabled="False"/>
+                    <Button Grid.Row="4" Grid.Column="2"
+                            x:Name="EditPortfolioButton"
+                            Content="✏️"
+                            Width="30"
+                            Height="30"
+                            Margin="5,0,0,0"
+                            Click="EditFieldButton_Click"
+                            Tag="Portfolio"
+                            Visibility="Collapsed"/>
+
+                    <!-- Разделитель -->
+                    <Border Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3"
+                            Height="1"
+                            Background="{StaticResource BorderBrush}"
+                            Margin="0,20,0,20"/>
+
+                    <!-- Статистика (только для чтения) -->
+                    <TextBlock Grid.Row="6" Grid.Column="0"
+                               Text="Статистика:"
+                               Style="{StaticResource LabelStyle}"
+                               FontSize="14"
+                               FontWeight="Bold"/>
+
+                    <WrapPanel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3"
+                               Margin="0,0,0,20">
+                        <!-- Рейтинг -->
+                        <Border Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Рейтинг"
+                                           FontSize="11"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="RatingTextBlock"
+                                               Text="0.0"
+                                               FontSize="24"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource PrimaryBrush}"/>
+                                    <TextBlock Text="★"
+                                               FontSize="18"
+                                               Foreground="{StaticResource PrimaryBrush}"
+                                               FontWeight="Bold"
+                                               Margin="4,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Завершено проектов -->
+                        <Border Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Завершено проектов"
+                                           FontSize="11"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                                <TextBlock x:Name="CompletedOrdersText"
+                                           Text="0"
+                                           FontSize="24"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Откликов -->
+                        <Border Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Откликов"
+                                           FontSize="11"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                                <TextBlock x:Name="ResponsesText"
+                                           Text="0"
+                                           FontSize="24"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Дата регистрации -->
+                        <Border Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Дата регистрации"
+                                           FontSize="11"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                                <TextBlock x:Name="RegistrationDateText"
+                                           Text="—"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Последняя активность -->
+                        <Border Style="{StaticResource StatCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Последняя активность"
+                                           FontSize="11"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                                <TextBlock x:Name="LastActivityText"
+                                           Text="—"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+
+                    <!-- Баланс -->
+                    <TextBlock Grid.Row="8" Grid.Column="0"
+                               Text="Баланс:"
+                               Style="{StaticResource LabelStyle}"
+                               FontSize="14"
+                               FontWeight="Bold"/>
+                    <StackPanel Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="3"
+                                Orientation="Horizontal">
+                        <Border Style="{StaticResource StatCardStyle}" Margin="0">
+                            <StackPanel>
+                                <TextBlock Text="Текущий баланс"
+                                           FontSize="11"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                                <TextBlock x:Name="BalanceText"
+                                           Text="0 ₽"
+                                           FontSize="24"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Сообщения об ошибках/успехе -->
+        <Border x:Name="MessagePanel"
+                Grid.Row="2"
+                Background="{StaticResource SuccessBrush}"
+                CornerRadius="6"
+                Padding="15"
+                Margin="0,15,0,0"
+                Visibility="Collapsed">
+            <TextBlock x:Name="MessageText"
+                       Foreground="White"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Text="Изменения успешно сохранены!"/>
+        </Border>
+    </Grid>
+</Window>

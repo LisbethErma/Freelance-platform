@@ -1,0 +1,368 @@
+﻿<Window x:Class="FreelancePlatform.PL.Views.FreelancerStatisticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Моя статистика"
+        Height="700" Width="900"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFF5F5F5"
+        MinHeight="600" MinWidth="800">
+
+    <Window.Resources>
+        <!-- ЦВЕТА -->
+        <SolidColorBrush x:Key="PrimaryOrangeBrush" Color="#FF9800"/>
+        <SolidColorBrush x:Key="LightOrangeBrush" Color="#FFB74D"/>
+        <SolidColorBrush x:Key="DarkOrangeBrush" Color="#F57C00"/>
+        <SolidColorBrush x:Key="GreenBrush" Color="#4CAF50"/>
+        <SolidColorBrush x:Key="BlueBrush" Color="#2196F3"/>
+        <SolidColorBrush x:Key="PurpleBrush" Color="#9C27B0"/>
+        <SolidColorBrush x:Key="WhiteBrush" Color="White"/>
+
+        <!-- Стили для карточек статистики -->
+        <Style x:Key="StatCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="10" Opacity="0.1" ShadowDepth="2"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LargeStatCardStyle" TargetType="Border" BasedOn="{StaticResource StatCardStyle}">
+            <Setter Property="Padding" Value="25"/>
+            <Setter Property="Margin" Value="15"/>
+        </Style>
+
+        <!-- Стили для текста -->
+        <Style x:Key="StatValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryOrangeBrush}"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,5,0,0"/>
+        </Style>
+
+        <Style x:Key="StatLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#757575"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryOrangeBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <!-- Стиль для прогресс-баров -->
+        <Style x:Key="ProgressBarStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="8"/>
+            <Setter Property="Margin" Value="10,5"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryOrangeBrush}"/>
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Заголовок -->
+                <Border Background="White"
+                        CornerRadius="10"
+                        Padding="25"
+                        Margin="0,0,0,15"
+                        BorderThickness="1"
+                        BorderBrush="#E0E0E0">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" Opacity="0.1" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="📊 Моя статистика"
+                                   FontSize="28"
+                                   FontWeight="Light"
+                                   Foreground="{StaticResource PrimaryOrangeBrush}"/>
+                        <TextBlock x:Name="FreelancerNameText"
+                                   FontSize="16"
+                                   Foreground="#757575"
+                                   Margin="0,5,0,0"/>
+                        <TextBlock Text="Обзор вашей активности и успехов на платформе"
+                                   FontSize="14"
+                                   Foreground="#9E9E9E"
+                                   Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- РАЗДЕЛ 1: ОБЩАЯ СТАТИСТИКА -->
+                <TextBlock Text="📈 Общая статистика"
+                           Style="{StaticResource SectionTitleStyle}"/>
+
+                <WrapPanel>
+                    <!-- Количество откликов -->
+                    <Border Style="{StaticResource StatCardStyle}" Width="200">
+                        <StackPanel>
+                            <TextBlock Text="🎯" FontSize="30" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="TotalAppliedText" Style="{StaticResource StatValueStyle}"/>
+                            <TextBlock Text="Откликов на заказы" Style="{StaticResource StatLabelStyle}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Выполнено заказов -->
+                    <Border Style="{StaticResource StatCardStyle}" Width="200">
+                        <StackPanel>
+                            <TextBlock Text="✅" FontSize="30" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="CompletedOrdersText" Style="{StaticResource StatValueStyle}"/>
+                            <TextBlock Text="Выполнено заказов" Style="{StaticResource StatLabelStyle}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- В работе -->
+                    <Border Style="{StaticResource StatCardStyle}" Width="200">
+                        <StackPanel>
+                            <TextBlock Text="⏳" FontSize="30" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="InProgressText" Style="{StaticResource StatValueStyle}"/>
+                            <TextBlock Text="В работе" Style="{StaticResource StatLabelStyle}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Общий заработок -->
+                    <Border Style="{StaticResource StatCardStyle}" Width="200">
+                        <StackPanel>
+                            <TextBlock Text="💰" FontSize="30" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="TotalEarnedText" Style="{StaticResource StatValueStyle}"/>
+                            <TextBlock Text="Общий заработок" Style="{StaticResource StatLabelStyle}"/>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+
+                <!-- РАЗДЕЛ 2: ЭФФЕКТИВНОСТЬ -->
+                <TextBlock Text="🚀 Эффективность работы"
+                           Style="{StaticResource SectionTitleStyle}"
+                           Margin="0,20,0,0"/>
+
+                <Border Style="{StaticResource LargeStatCardStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Успешность откликов -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="📊 Успешность откликов"
+                                       FontWeight="SemiBold"
+                                       FontSize="15"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock x:Name="SuccessRateText"
+                                       FontSize="28"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource GreenBrush}"/>
+                            <ProgressBar x:Name="SuccessRateProgress"
+                                         Style="{StaticResource ProgressBarStyle}"
+                                         Maximum="100"/>
+                            <TextBlock Text="Процент успешных откликов"
+                                       FontSize="12"
+                                       Foreground="#9E9E9E"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <!-- Среднее время отклика -->
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="⚡ Среднее время отклика"
+                                       FontWeight="SemiBold"
+                                       FontSize="15"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock x:Name="ResponseTimeText"
+                                       FontSize="28"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BlueBrush}"/>
+                            <TextBlock Text="часов"
+                                       FontSize="14"
+                                       Foreground="#757575"/>
+                            <TextBlock Text="От создания заказа до вашего отклика"
+                                       FontSize="12"
+                                       Foreground="#9E9E9E"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <!-- Активность за месяц -->
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="📅 Активность за месяц"
+                                       FontWeight="SemiBold"
+                                       FontSize="15"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock x:Name="LastMonthActivityText"
+                                       FontSize="28"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource PurpleBrush}"/>
+                            <TextBlock Text="принятых заказов"
+                                       FontSize="14"
+                                       Foreground="#757575"/>
+                            <TextBlock Text="За последние 30 дней"
+                                       FontSize="12"
+                                       Foreground="#9E9E9E"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- РАЗДЕЛ 3: ВРЕМЯ И ДЛИТЕЛЬНОСТЬ -->
+                <TextBlock Text="⏱️ Время работы"
+                           Style="{StaticResource SectionTitleStyle}"
+                           Margin="0,20,0,0"/>
+
+                <WrapPanel>
+                    <!-- Общее время работы -->
+                    <Border Style="{StaticResource StatCardStyle}" Width="280">
+                        <StackPanel>
+                            <TextBlock Text="🕐" FontSize="30" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="TotalWorkHoursText" Style="{StaticResource StatValueStyle}"/>
+                            <TextBlock Text="часов общей работы" Style="{StaticResource StatLabelStyle}"/>
+                            <TextBlock Text="Суммарное время выполнения всех заказов"
+                                       FontSize="11"
+                                       Foreground="#9E9E9E"
+                                       TextAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Средняя длительность проекта -->
+                    <Border Style="{StaticResource StatCardStyle}" Width="280">
+                        <StackPanel>
+                            <TextBlock Text="📅" FontSize="30" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="AverageDurationText" Style="{StaticResource StatValueStyle}"/>
+                            <TextBlock Text="часов в среднем на проект" Style="{StaticResource StatLabelStyle}"/>
+                            <TextBlock Text="Среднее время выполнения одного заказа"
+                                       FontSize="11"
+                                       Foreground="#9E9E9E"
+                                       TextAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+
+                <!-- РАЗДЕЛ 4: КАТЕГОРИИ И РЕЙТИНГИ -->
+                <TextBlock Text="🏆 Категории и рейтинги"
+                           Style="{StaticResource SectionTitleStyle}"
+                           Margin="0,20,0,0"/>
+
+                <Border Style="{StaticResource LargeStatCardStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Самая популярная категория -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="🎯 Популярная категория"
+                                       FontWeight="SemiBold"
+                                       FontSize="15"
+                                       Margin="0,0,0,10"/>
+                            <Border Background="{StaticResource LightOrangeBrush}"
+                                    CornerRadius="8"
+                                    Padding="15">
+                                <TextBlock x:Name="MostPopularCategoryText"
+                                           FontSize="20"
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Самая частая категория ваших заказов"
+                                       FontSize="12"
+                                       Foreground="#9E9E9E"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+
+                        <!-- Рейтинг -->
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="⭐ Рейтинг"
+                                       FontWeight="SemiBold"
+                                       FontSize="15"
+                                       Margin="0,0,0,10"/>
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="RatingText"
+                                           FontSize="36"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource PrimaryOrangeBrush}"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="★★★★★"
+                                               FontSize="20"
+                                               Foreground="{StaticResource PrimaryOrangeBrush}"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <TextBlock Text="Средняя оценка от заказчиков"
+                                       FontSize="12"
+                                       Foreground="#9E9E9E"
+                                       Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- РАЗДЕЛ 5: РАСЧЕТНЫЕ ПОКАЗАТЕЛИ -->
+                <TextBlock Text="📊 Расчетные показатели"
+                           Style="{StaticResource SectionTitleStyle}"
+                           Margin="0,20,0,0"/>
+
+                <WrapPanel>
+                    <!-- Оценка удовлетворенности -->
+                    <Border Style="{StaticResource StatCardStyle}" Width="280">
+                        <StackPanel>
+                            <TextBlock Text="😊" FontSize="30" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="SatisfactionText" Style="{StaticResource StatValueStyle}"/>
+                            <TextBlock Text="из 5 баллов" Style="{StaticResource StatLabelStyle}"/>
+                            <TextBlock Text="Оценка удовлетворенности клиентов"
+                                       FontSize="11"
+                                       Foreground="#9E9E9E"
+                                       TextAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Прогнозный доход -->
+                    <Border Style="{StaticResource StatCardStyle}" Width="280">
+                        <StackPanel>
+                            <TextBlock Text="📈" FontSize="30" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="MonthlyIncomeText" Style="{StaticResource StatValueStyle}"/>
+                            <TextBlock Text="прогнозный доход в месяц" Style="{StaticResource StatLabelStyle}"/>
+                            <TextBlock Text="На основе последних 30 дней"
+                                       FontSize="11"
+                                       Foreground="#9E9E9E"
+                                       TextAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+
+                <!-- Кнопка обновления -->
+                <Button Content="🔄 Обновить статистику"
+                        Background="{StaticResource PrimaryOrangeBrush}"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        FontSize="14"
+                        Height="40"
+                        Width="200"
+                        Margin="0,30,0,20"
+                        HorizontalAlignment="Center"
+                        Click="RefreshButton_Click"
+                        Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
